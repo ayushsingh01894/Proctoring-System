@@ -1,0 +1,129 @@
+📌 AI Exam Proctoring System
+Installation & Setup Guide (Step-by-Step)
+🧰 1. System Requirements
+OS: Windows / Linux / macOS
+RAM: Minimum 4 GB (8 GB recommended)
+Webcam required
+Python Version: 3.10 (IMPORTANT)
+🐍 2. Install Python 3.10
+
+Download from:
+👉 https://www.python.org/downloads/release/python-31011/
+
+During installation:
+
+✔ Enable “Add Python to PATH”
+
+Verify installation:
+
+python --version
+
+Expected:
+
+Python 3.10.x
+📁 3. Project Folder Structure
+Project/
+│── main.py
+│
+├── analysis/
+│   └── behavior.py
+│
+├── detection/
+│   ├── face.py
+│   ├── head_pose.py
+│   └── object_detection.py
+│
+├── models/
+│   ├── yolov4-tiny.weights
+│   ├── yolov4-tiny.cfg
+│   └── coco.names
+│
+└── venv/
+⚙️ 4. Create Virtual Environment
+
+Open terminal in project folder:
+
+python -m venv venv
+▶️ 5. Activate Virtual Environment
+Windows:
+venv\Scripts\activate
+Linux/Mac:
+source venv/bin/activate
+📦 6. Install Required Libraries
+pip install opencv-python mediapipe numpy
+📄 7. Create requirements.txt
+pip freeze > requirements.txt
+📥 8. Download YOLO Model Files
+
+Download and place inside models/ folder:
+
+yolov4-tiny.weights
+yolov4-tiny.cfg
+coco.names
+📦 9. Required Python Imports
+🔹 main.py
+import cv2
+
+from detection.face import FaceMonitor
+from detection.head_pose import HeadPoseEstimator
+from detection.object_detection import ObjectDetector
+from analysis.behavior import BehaviorAnalyzer, draw_behavior
+🔹 detection/face.py
+import cv2
+import mediapipe as mp
+import time
+🔹 detection/head_pose.py
+import cv2
+import mediapipe as mp
+import numpy as np
+import time
+🔹 detection/object_detection.py
+import cv2
+import numpy as np
+🔹 analysis/behavior.py
+import time
+import cv2
+▶️ 10. Run the Project
+python main.py
+🛑 11. Stop the Program
+Press ESC key
+OR press CTRL + C in terminal
+OR close window manually
+⚠️ 12. Common Errors & Solutions
+❌ Camera not opening
+cv2.VideoCapture(1)
+❌ MediaPipe error
+
+Ensure Python version is 3.10
+
+❌ YOLO not detecting
+
+Check:
+
+models folder path
+file names
+🎯 13. Output Features
+Face Detection 👤
+Head Pose Detection 👀
+Phone Detection 📱
+Multiple Person Detection 👥
+Risk Score Calculation 🚨
+🧠 14. Technologies Used
+Python
+OpenCV
+MediaPipe
+YOLO
+📝 15. Conclusion
+
+The system successfully detects suspicious behavior during online exams using real-time computer vision techniques and generates a risk score based on user activity.
+
+🚀 (Optional for Extra Marks)
+
+Add:
+
+Evidence screenshot saving
+Log storage (CSV)
+Web dashboard
+
+
+
